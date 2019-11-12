@@ -59,7 +59,7 @@ services:
     depends_on: 
       - configurator
   configurator:
-    build: ./telegraf
+    build: ./configurator
     volumes:
       - telegraf-storage:/etc/telegraf
       - $PWD/config:/config

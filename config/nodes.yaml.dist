@@ -1,10 +1,15 @@
 ---
 nslab-qfx10002-1:
-  ipaddr: {ip address}:32767
-  template: jti_openconfig_telemetry.j2
-nslab-qfx10002-2:
-  ipaddr: {ip address}:32767
-  template: jti_openconfig_telemetry.j2
+  ipaddr: {ip address}
+  gnmiport: 32767
+  template: 
+    - jti_openconfig_telemetry.j2
+  interfaces:
+    - {interface}
 nslab-xrv9000-1:
-  ipaddr: {ip address}:32767
-  template: cisco_telemetry_gnmi.j2
+  ipaddr: {ip address}
+  gnmiport: 32767
+  template: 
+    - cisco_telemetry_gnmi.j2
+  interfaces:
+    - {interface}
