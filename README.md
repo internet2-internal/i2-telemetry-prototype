@@ -35,7 +35,7 @@ docker-compose creates the container `configurator` to generate the telegraf.d c
 
 Edit `nodes.yaml` and add/update Jinja2 templates, then (re)start `configurator` to regenerate the config files.  
 
-Reload telegraf (`docker-compose exec telegraf kill -SIGHUP 1`) after generating configs.
+Reload telegraf (`docker-compose kill -s SIGHUP telegraf`) after generating configs.
 
 ### Using
 Chronograf (data exploration) - http://{dockerhost.ip}:8888  
