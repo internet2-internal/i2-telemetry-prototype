@@ -1,7 +1,7 @@
 [[inputs.cisco_telemetry_gnmi]]
   addresses = ["{{ ipaddr }}:{{ gnmiport }}"]
-  username = "${GNMI_USERNAME}"
-  password = "${GNMI_PASSWORD}"
+  username = "{{ gnmi_username|default('${GNMI_USERNAME}', true) }}"
+  password = "{{ gnmi_password|default('${GNMI_PASSWORD}', true) }}"
   redial = "10s"
   [[inputs.cisco_telemetry_gnmi.subscription]]
     name = "cisco-oc-interfaces"

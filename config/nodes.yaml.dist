@@ -6,10 +6,10 @@ nslab-qfx10002-1:
     - jti_openconfig_telemetry.j2
   interfaces:
     - {interface}
+  gnmi_username: {username}
+  gnmi_password: {password}
 nslab-xrv9000-1:
   ipaddr: {ip address}
   gnmiport: 32767
   template: 
     - cisco_telemetry_gnmi.j2
-  interfaces:
-    - {interface}

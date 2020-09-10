@@ -1,9 +1,9 @@
 [[inputs.jti_openconfig_telemetry]]
   servers = ["{{ ipaddr }}:{{ gnmiport }}"]
-  username = "${GNMI_USERNAME}"
-  password = "${GNMI_PASSWORD}"
+  username = "{{ gnmi_username|default('${GNMI_USERNAME}', true) }}"
+  password = "{{ gnmi_password|default('${GNMI_PASSWORD}', true) }}"
   client_id = "telegraf"
-  sample_frequency = "10000ms"
+  sample_frequency = "2000ms"
   {% if interfaces is defined -%}
   sensors = ["nso{% for int in interfaces %} /interfaces/interface[name={{int}}]{% endfor %}"]
   {%- else %}
